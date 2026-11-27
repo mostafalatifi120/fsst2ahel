@@ -35,8 +35,23 @@ int check(char *wort1, char *wort2, char c){
 }
 
 int normelize(char c){
-    return -1;
+    if (!ist_upper(c) && !ist_lower(c)){ //!ist_upper(c) || !ist_lower(c) -> De Morgan
+        return -1;
 }
+    if (ist_upper(c))
+        return c + ('a' - 'A');
+    else
+        return c
+}
+
+int ist_upper(char c){
+    return c >= 'A' && c <= 'Z';
+}
+
+int ist_lower(){
+    return c >= 'a' && c <= 'z';
+}
+
 
 int main(){
     char *wort1 = "WORT";
