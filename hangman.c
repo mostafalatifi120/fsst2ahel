@@ -62,10 +62,15 @@ int main() {
     };
 
     const int trial = 10;
+    char c;
 
     for (int i = 0; i < trial; i++){
         dump(hw.guessed);
-        check(&hw, 'E');
+
+        printf("Enter a letter: ");
+        scanf("%c ", &c);
+
+        check(&hw, c);
     }
     
     free(hw.guessed);
