@@ -38,8 +38,6 @@ char normalize(char c) {
 }
 
 int check(struct HangmanWord *hw, char c) {
-    if (strlen(hw -> secret) == 0 || strlen(hw -> secret) != strlen(hw -> guessed))
-        return -1;
     for (int i = 0; hw -> secret[i] != '\0'; i++) {
         if (hw -> secret[i] == c) {
             hw -> guessed[i] = c;
@@ -58,22 +56,19 @@ char* init(int sz, char c) {
 }
 
 int main() {
-    char *wort1 = "WORT";
-    char *wort2 = init(strlen(wort1), '?');
-
-    struct HangmanWord hw = (
+    struct HangmanWord hw = {
         .secret = "REDBULL4EVER",
-        .guessed = init("REDBULL4EVER", '?')
-    );
+        .guessed = init(strlen(hw.secret), '?')
+    };
 
-    void dump(hw.guessed);
+    dump(hw.guessed);
     check(&hw, 'E');
-    
-    //dump(hw.guessed);
-    //check(wort1, hw.guessed, 'X');
+    dump(hw.guessed);
+
+    //check(hw.secret, hw.guessed, 'X');
     //dump(hw.guessed);
 
-    //free(wort2);
-
+    free(hw.secret);
+    free(hw.guessed);
     return 0;
 }
