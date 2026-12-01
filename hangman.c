@@ -61,14 +61,14 @@ int main() {
         .guessed = init(strlen(hw.secret), '?')
     };
 
-    dump(hw.guessed);
-    check(&hw, 'E');
-    dump(hw.guessed);
+    const int trial = 10;
 
-    //check(hw.secret, hw.guessed, 'X');
-    //dump(hw.guessed);
-
-    free(hw.secret);
+    for (int i = 0; i < trial; i++){
+        dump(hw.guessed);
+        check(&hw, 'E');
+    }
+    
     free(hw.guessed);
+    
     return 0;
 }
